@@ -1,43 +1,33 @@
-"use client";
-import { useEffect } from "react";
+import { Archivo } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
+import Education from "@/components/Education";
 import Awards from "@/components/Awards";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import "./site.css";
+
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+
+// Aplica el tema guardado antes de pintar, para que no parpadee
+const themeScript = `try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){}`;
 
 export default function Home() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    document.querySelectorAll(".reveal, .reveal-left").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <>
+    <div className={`site ${archivo.variable}`}>
+      <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       <Navbar />
-      <main>
+      <main id="contenido">
         <Hero />
-        <About />
         <Projects />
         <Experience />
+        <Education />
         <Awards />
         <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

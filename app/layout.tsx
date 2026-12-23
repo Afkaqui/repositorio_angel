@@ -4,18 +4,18 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://afkaqui.vercel.app"),
-  title: "afkaqui | Angel Kaqui – Tech Lead & Fundador",
+  title: "Angel Kaqui – Software, datos e IA",
   description:
-    "Portafolio de Angel Francisco Kaqui Aquino – Ingeniero de Sistemas (Quinto Superior, UNHEVAL), CTO de EYWA Agro y Fundador de startups Deep Tech: EYWA, Lucy, LazarIA, BioMulch Andino.",
+    "Portafolio de Angel Francisco Kaqui Aquino, Bachiller en Ingeniería de Sistemas (Quinto Superior, UNHEVAL). Software, datos e inteligencia artificial para el agro, la salud y la inclusión.",
   keywords: [
-    "Tech Lead", "CTO", "Fundador", "Ingeniero de Sistemas", "Deep Tech", "Next.js",
-    "Python", "Machine Learning", "Power BI", "DataOps", "HealthTech", "IoT", "afkaqui"
+    "Angel Kaqui", "afkaqui", "Bachiller en Ingeniería de Sistemas", "análisis de datos", "inteligencia artificial",
+    "Next.js", "Python", "Power BI", "ciberseguridad", "IoT", "gestión de proyectos", "Perú"
   ],
   authors: [{ name: "Angel Francisco Kaqui Aquino", url: "https://github.com/afkaqui" }],
   openGraph: {
-    title: "afkaqui | Angel Kaqui – Tech Lead & Fundador",
+    title: "Angel Kaqui – Software, datos e IA",
     description:
-      "Fundador de startups Deep Tech (EYWA, Lucy, BioMulch Andino) e Ingeniero de Sistemas con distinción académica. Portafolio de proyectos, experiencia y reconocimientos.",
+      "Bachiller en Ingeniería de Sistemas. Software, datos e IA para el agro, la salud y la inclusión: EYWA Agro, LazarIA, Lucy y KotoshTech.",
     type: "website",
     url: "https://afkaqui.vercel.app",
     siteName: "afkaqui",
@@ -24,15 +24,15 @@ export const metadata: Metadata = {
         url: "https://afkaqui.vercel.app/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Angel Kaqui – Tech Lead & Fundador",
+        alt: "Angel Kaqui – Software, datos e IA",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "afkaqui | Angel Kaqui – Tech Lead & Fundador",
+    title: "Angel Kaqui – Software, datos e IA",
     description:
-      "Fundador de startups Deep Tech (EYWA, Lucy, BioMulch Andino) e Ingeniero de Sistemas. Portafolio de proyectos y reconocimientos.",
+      "Bachiller en Ingeniería de Sistemas. Software, datos e IA para el agro, la salud y la inclusión: EYWA Agro, LazarIA, Lucy y KotoshTech.",
     images: ["https://afkaqui.vercel.app/opengraph-image"],
   },
 };
@@ -43,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
       <body>
         <Providers>{children}</Providers>
       </body>
