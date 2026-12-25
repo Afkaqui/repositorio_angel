@@ -10,9 +10,12 @@
   --accent: #8bb8e8;
   --copper: #dda679;
   --on-accent: #0d1319;
-  --contour-low: 92 120 146;
+  --contour-low: 160 190 170;
   --contour-high: 221 166 121;
-  --contour-route: 139 184 232;
+  --contour-route: 255 236 200;
+  --coast: 150 122 84;
+  --sierra: 112 74 52;
+  --jungle: 38 92 72;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
@@ -36,7 +39,10 @@ html[data-theme="light"] .site {
   --on-accent: #ffffff;
   --contour-low: 122 143 163;
   --contour-high: 160 96 44;
-  --contour-route: 29 90 156;
+  --contour-route: 20 40 60;
+  --coast: 238 214 164;
+  --sierra: 214 160 116;
+  --jungle: 150 200 160;
 }
 
 .site h1, .site h2, .site h3, .site h4 {
@@ -178,8 +184,6 @@ html[data-theme="light"] .nav-tools svg { transform: rotate(180deg); }
   inset: 0;
   width: 100%;
   height: 100%;
-  mask-image: linear-gradient(to right, transparent 34%, #000 58%), linear-gradient(to bottom, #000 82%, transparent);
-  mask-composite: intersect;
 }
 .terrain-places li { position: absolute; }
 .site .place {
@@ -239,10 +243,10 @@ html[data-theme="light"] .nav-tools svg { transform: rotate(180deg); }
   border-radius: 10px;
   overflow: hidden;
 }
-.stage-panel .schematic { position: absolute; inset: 1.5rem 1.5rem 4.5rem; opacity: 0; transform: scale(0.97); transition: opacity 0.45s, transform 0.7s var(--ease); }
-.stage-panel .schematic.is-on { opacity: 1; transform: none; }
-.schematic svg { width: 100%; height: 100%; display: block; }
-.stage-caption { position: absolute; left: 1.75rem; right: 1.75rem; bottom: 1.4rem; color: var(--soft); font-size: 0.9875rem; }
+.scene { display: block; width: 100%; height: auto; object-fit: cover; }
+.stage-panel .scene { position: absolute; inset: 0; height: calc(100% - 4.25rem); opacity: 0; transform: scale(1.04); transition: opacity 0.5s, transform 0.9s var(--ease); }
+.stage-panel .scene.is-on { opacity: 1; transform: none; }
+.stage-caption { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 0; height: 4.25rem; display: flex; align-items: center; line-height: 1.35; color: var(--soft); font-size: 0.9875rem; }
 .stage-inline { display: none; }
 .stage-list article { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; transition: opacity 0.4s; }
 .stage-list h3 { font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-stretch: 110%; margin: 0.2rem 0 1rem; }
@@ -258,30 +262,6 @@ html[data-theme="light"] .nav-tools svg { transform: rotate(180deg); }
 .others h4 { font-size: 1.1875rem; margin-bottom: 0.35rem; }
 .others li > p:not(.note) { color: var(--soft); }
 .others .note { margin-top: 0.35rem; }
-
-/* Trazos de los esquemas */
-.schematic path, .schematic rect, .schematic circle, .schematic ellipse { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.schematic .s-faint { stroke: var(--rule); }
-.schematic .s-line { stroke: var(--mute); }
-.schematic .s-accent { stroke: var(--accent); stroke-width: 2.5; }
-.schematic .s-dash { stroke-dasharray: 3 8; }
-.schematic .s-block { fill: var(--bg); stroke: var(--mute); }
-.schematic .s-check { stroke: var(--copper); stroke-width: 3; stroke-dasharray: 1; }
-.schematic .s-travel { stroke-dasharray: 14 86; }
-.schematic .s-cone { fill: color-mix(in srgb, var(--accent) 16%, transparent); }
-.schematic .s-sweep { transform-origin: 240px 330px; }
-.schematic .s-obstacle rect, .schematic .s-obstacle path { stroke: var(--copper); }
-.schematic .s-obstacle rect { fill: var(--raised); }
-.schematic .s-detour, .schematic .s-outline { stroke-dasharray: 1; }
-.schematic .s-dot { fill: var(--ink); }
-.schematic .s-pulse { stroke: var(--accent); transform-origin: 240px 330px; }
-.schematic .s-lesion { fill: color-mix(in srgb, var(--copper) 30%, var(--raised)); }
-.schematic .s-lesion-in { fill: color-mix(in srgb, var(--copper) 55%, var(--raised)); }
-.schematic .s-frame path { stroke: var(--soft); stroke-width: 2; }
-.schematic .s-scan rect { fill: color-mix(in srgb, var(--accent) 14%, transparent); }
-.schematic .s-scan path { stroke: var(--accent); stroke-width: 2; }
-.schematic .s-body { fill: color-mix(in srgb, var(--mute) 40%, var(--raised)); stroke: var(--mute); }
-.schematic text { fill: var(--accent); font: 600 14px var(--font-archivo), sans-serif; }
 
 /* ── Experiencia: línea de tiempo a escala ── */
 .timeline { --name: 26rem; position: relative; }
@@ -365,13 +345,12 @@ html[data-theme="light"] .nav-tools svg { transform: rotate(180deg); }
   .hero { flex-direction: column-reverse; min-height: 0; }
   .hero-copy { margin: 0; padding: 6.5rem var(--gutter) 1rem; }
   .terrain { position: relative; inset: auto; height: min(118vw, 32rem); }
-  .terrain canvas { mask-image: linear-gradient(to bottom, transparent, #000 12% 84%, transparent); }
   .terrain-note { left: var(--gutter); right: var(--gutter); bottom: 0.5rem; width: auto; text-align: left; min-height: 2.8em; }
 
   .stage { display: block; }
   .stage-view { display: none; }
-  .stage-inline { display: block; width: 100%; margin-bottom: 1.5rem; padding: 1rem 1rem 1.1rem; background: var(--raised); border-radius: 10px; }
-  .stage-inline figcaption { margin-top: 0.75rem; color: var(--soft); font-size: 0.9375rem; }
+  .stage-inline { display: block; width: 100%; margin-bottom: 1.5rem; background: var(--raised); border-radius: 10px; overflow: hidden; }
+  .stage-inline figcaption { padding: 0.8rem 1rem 0.9rem; color: var(--soft); font-size: 0.9375rem; }
   .stage-list article { min-height: 0; padding-bottom: 4rem; }
   .site .sub { margin-top: 3rem; }
   .others, .edu { grid-template-columns: minmax(0, 1fr); }
@@ -398,14 +377,6 @@ html[data-theme="light"] .nav-tools svg { transform: rotate(180deg); }
   .terrain-places li { animation: fade 0.6s 1.6s both; }
   .terrain-note, .stage-caption { animation: fade 0.5s both; }
 
-  .is-on .s-travel { animation: travel 4.5s linear infinite; }
-  .is-on .s-check { animation: draw 4.5s infinite; }
-  .is-on .s-sweep { animation: sweep 5s ease-in-out infinite; }
-  .is-on .s-detour { animation: draw-in 5s var(--ease) infinite; }
-  .is-on .s-pulse { animation: pulse 1.8s ease-out infinite; }
-  .is-on .s-outline { animation: draw-in 5s var(--ease) infinite; }
-  .is-on .s-scan { animation: scan 5s ease-in-out infinite; }
-  .is-on .s-cow { animation: graze 11s ease-in-out infinite; }
 
   @supports (animation-timeline: view()) {
     .enter { animation: appear linear both; animation-timeline: view(); animation-range: entry 5% entry 75%; }
@@ -417,10 +388,3 @@ html[data-theme="light"] .nav-tools svg { transform: rotate(180deg); }
 @keyframes appear { from { opacity: 0; transform: translateY(18px); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes grow { from { transform: scaleX(0); } }
-@keyframes travel { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -86; } }
-@keyframes draw { 0% { stroke-dashoffset: 1; } 12%, 70% { stroke-dashoffset: 0; opacity: 1; } 85%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes draw-in { 0%, 15% { stroke-dashoffset: 1; opacity: 1; } 60%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes sweep { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(24deg); } }
-@keyframes pulse { from { transform: scale(0.8); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
-@keyframes scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(184px); } }
-@keyframes graze { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(22px, 12px); } 50% { transform: translate(8px, 26px); } 75% { transform: translate(-18px, 10px); } }

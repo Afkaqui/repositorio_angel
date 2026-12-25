@@ -56,17 +56,17 @@ export interface Place {
 export const places: Place[] = [
     { id: "lima", name: "Lima", lon: -77.04, lat: -12.05, side: "left", work: t("CONCYTEC: innovación y transferencia tecnológica", "CONCYTEC: innovation and technology transfer") },
     { id: "cusco", name: "Cusco", lon: -71.97, lat: -13.53, side: "right", work: t("EYWA Agro: trazabilidad de cadenas agropecuarias", "EYWA Agro: traceability for agricultural value chains") },
-    { id: "huanuco", name: "Huánuco", lon: -76.24, lat: -9.93, side: "right", work: t("UNHEVAL: KotoshTech, xRAI y LazarIA", "UNHEVAL: KotoshTech, xRAI and LazarIA") },
+    { id: "huanuco", name: "Huánuco", lon: -76.24, lat: -9.93, side: "right", work: t("UNHEVAL: KotoshTech, AquaVision, xRAI y LazarIA", "UNHEVAL: KotoshTech, AquaVision, xRAI and LazarIA") },
     { id: "pucallpa", name: "Pucallpa", lon: -74.55, lat: -8.38, side: "right", work: t("CIB Pucallpa: bioeconomía amazónica", "CIB Pucallpa: Amazonian bioeconomy") },
     { id: "trujillo", name: "Trujillo", lon: -79.03, lat: -8.11, side: "left", work: t("Solagri: seguridad, infraestructura TI e IA", "Solagri: security, IT infrastructure and AI") },
     { id: "pasco", name: "Pasco", lon: -76.26, lat: -10.68, side: "left", work: t("Base de operación de startups de base tecnológica", "Operating base for technology startups") },
 ];
 
 /* ── Proyectos ── */
-export type Schematic = "trace" | "vest" | "skin" | "herd";
+export type Scene = "trace" | "vest" | "skin" | "herd" | "fish";
 
 export interface Featured {
-    id: Schematic;
+    id: Scene;
     name: string;
     field: Text;
     text: Text;
@@ -79,8 +79,8 @@ export interface Featured {
 export const projectsHead = {
     title: t("Proyectos que nacen de un problema concreto", "Projects that start from a concrete problem"),
     intro: t(
-        "Trazabilidad en Cusco, movilidad para personas con discapacidad visual, lesiones de piel, ganado en Huánuco. Estos cuatro explican mejor cómo trabajo.",
-        "Traceability in Cusco, mobility for people with visual impairment, skin lesions, cattle in Huánuco. These four best explain how I work.",
+        "Trazabilidad en Cusco, movilidad para personas con discapacidad visual, lesiones de piel, ganado y tilapias en Huánuco. Estos cinco explican mejor cómo trabajo.",
+        "Traceability in Cusco, mobility for people with visual impairment, skin lesions, cattle and tilapia in Huánuco. These five best explain how I work.",
     ),
     more: t("Otros proyectos", "Other projects"),
     visit: t("Visitar el sitio", "Visit the site"),
@@ -101,37 +101,37 @@ export const featured: Featured[] = [
             "Winner of InnovaSuyu Cusco 2026 (ProInnóvate): 1 of 10 funded projects among 147 applicants",
         ),
         tech: "Next.js, TypeScript, Python, Docker, Power BI",
-        caption: t("Cada lote deja un registro verificable en cada etapa", "Each batch leaves a verifiable record at every stage"),
+        caption: t("Cada saco lleva un QR con su recorrido, del lote a la venta", "Each sack carries a QR with its journey, from field to sale"),
     },
     {
         id: "vest",
         name: "LazarIA",
         field: t("Inclusión", "Inclusion"),
         text: t(
-            "Chaleco inteligente para personas con discapacidad visual. Combina visión por computadora y navegación asistida, y avisa de los obstáculos por sonido y vibración. Soy co-inventor; la patente está en proceso ante INDECOPI, con la UNHEVAL como solicitante.",
-            "Smart vest for people with visual impairment. It combines computer vision with assisted navigation and warns about obstacles through sound and vibration. I am a co-inventor; the patent is pending before INDECOPI, with UNHEVAL as applicant.",
+            "Chaleco inteligente para personas con discapacidad visual. Combina visión por computadora y navegación asistida, y avisa de los obstáculos por sonido y vibración. Soy co-inventor; el modelo de utilidad está en trámite ante INDECOPI, con la UNHEVAL como solicitante.",
+            "Smart vest for people with visual impairment. It combines computer vision with assisted navigation and warns about obstacles through sound and vibration. I am a co-inventor; the utility model application is pending before INDECOPI, with UNHEVAL as applicant.",
         ),
         result: t(
             "1.er puesto nacional en Buenas Prácticas de Gestión Inclusiva 2025 (CONADIS), categoría Transporte",
             "1st place nationwide, Inclusive Management Best Practices 2025 (CONADIS), Transport category",
         ),
         tech: "Flutter, NestJS, Google Maps API, IoT",
-        caption: t("El chaleco detecta el obstáculo y propone un desvío", "The vest detects the obstacle and suggests a way around it"),
+        caption: t("Prototipo real: una Raspberry Pi y dos módulos que avisan al usuario", "Actual prototype: a Raspberry Pi and two modules that alert the user"),
     },
     {
         id: "skin",
         name: "Lucy",
         field: t("Salud", "Health"),
         text: t(
-            "Algoritmo de IA que analiza imágenes de la piel para ayudar a detectar temprano lesiones sospechosas de cáncer. Funciona en web y móvil, y parte de una investigación de la que soy autor principal.",
-            "AI algorithm that analyses skin images to help spot lesions suspicious for cancer at an early stage. It runs on web and mobile, and builds on research of which I am the lead author.",
+            "Algoritmo de IA que analiza imágenes de la piel para ayudar a detectar temprano lesiones sospechosas de cáncer. Funciona en web y móvil, y parte de una investigación financiada por la UNHEVAL en 2023, que coordiné como estudiante.",
+            "AI algorithm that analyses skin images to help spot lesions suspicious for cancer at an early stage. It runs on web and mobile, and builds on research funded by UNHEVAL in 2023, which I coordinated as a student.",
         ),
         result: t(
-            "Ganador de Incuval Ventures 2024. Admitido a evaluación en UTEC Ventures y Kaman 2026",
-            "Winner of Incuval Ventures 2024. Admitted for evaluation at UTEC Ventures and Kaman 2026",
+            "1.er puesto en Lanza tu Startup 2024 (Incuval Ventures). Admitido a evaluación en UTEC Ventures y Kaman 2026",
+            "1st place, Lanza tu Startup 2024 (Incuval Ventures). Admitted for evaluation at UTEC Ventures and Kaman 2026",
         ),
         tech: "Python, FastAPI, Flutter, React, Next.js",
-        caption: t("El modelo delimita la lesión antes de clasificarla", "The model outlines the lesion before classifying it"),
+        caption: t("La cámara del teléfono delimita la lesión antes de clasificarla", "The phone camera outlines the lesion before classifying it"),
     },
     {
         id: "herd",
@@ -147,17 +147,31 @@ export const featured: Featured[] = [
         ),
         tech: "Next.js, NestJS, FastAPI, YOLOv8, ESP32, Raspberry Pi",
         url: "https://sistema-kotosh.com/",
-        caption: t("Cada animal conserva su identidad mientras se mueve", "Each animal keeps its identity as it moves"),
+        caption: t("Ganado del Centro Kotosh, con un ejemplo de seguimiento por animal", "Cattle at the Kotosh centre, with an example of per-animal tracking"),
+    },
+    {
+        id: "fish",
+        name: "AquaVision",
+        field: t("Acuicultura", "Aquaculture"),
+        text: t(
+            "Sistema que mide el agua de los estanques de tilapia en tiempo real y activa el control automático antes de que los peces lo resientan. Empezó en 2022 y ha pasado por tres concursos; el modelo de utilidad está en trámite ante INDECOPI.",
+            "System that measures the water in tilapia ponds in real time and triggers automatic control before the fish suffer. It started in 2022 and went through three contests; the utility model application is pending before INDECOPI.",
+        ),
+        result: t(
+            "Ganador UNHEVAL 2G 2022. 3.er puesto en 2023 y 2.° puesto en 2024 en el Concurso de Invenciones UNHEVAL",
+            "Winner, UNHEVAL 2G 2022. 3rd place in 2023 and 2nd place in 2024, UNHEVAL Inventions Contest",
+        ),
+        tech: "Python, IoT, ESP32",
+        caption: t("La boya mide el agua y avisa; el comedero responde solo", "The buoy reads the water and reports; the feeder responds on its own"),
     },
 ];
 
 export const otherProjects: { name: string; text: Text; note: Text; url?: string }[] = [
-    { name: "xRAI", text: t("Borra los datos del paciente incrustados en radiografías panorámicas y deja una salida trazable.", "Removes patient data burned into panoramic X-rays and leaves a traceable output."), note: t("1.er puesto, VII Concurso de Innovación UNHEVAL 2025", "1st place, VII UNHEVAL Innovation Contest 2025") },
-    { name: "Mishisimi", text: t("Tesis: aprendizaje automático para dar alertas tempranas de bienestar estudiantil y ordenar la atención psicopedagógica.", "Thesis: machine learning for early student wellbeing alerts and better psycho-pedagogical support."), note: t("Título aprobado, en evaluación por jurado", "Title approved, under committee review") },
+    { name: "xRAI", text: t("Borra los datos del paciente incrustados en radiografías panorámicas y deja una salida trazable.", "Removes patient data burned into panoramic X-rays and leaves a traceable output."), note: t("1.er puesto, VII Concurso de Innovación UNHEVAL 2025. Finalista del Reto de Innovación del INS", "1st place, VII UNHEVAL Innovation Contest 2025. Finalist, INS Innovation Challenge") },
+    { name: "Mishisimi", text: t("Tesis: aprendizaje automático para dar alertas tempranas de bienestar estudiantil y ordenar la atención psicopedagógica.", "Thesis: machine learning for early student wellbeing alerts and better psycho-pedagogical support."), note: t("Ganadora del Concurso de Tesis de Pregrado UNHEVAL 2026", "Winner, UNHEVAL Undergraduate Thesis Contest 2026") },
     { name: "CIB Pucallpa", text: t("Hub de innovación sostenible y nodo de bioeconomía amazónica para comunidades de Ucayali.", "Sustainable innovation hub and Amazonian bioeconomy node for communities in Ucayali."), note: t("Top 500, Premios Verdes 2026", "Top 500, Premios Verdes 2026"), url: "https://500-mejores.premiosverdes.org/es/proyecto-500-mejores?proyecto=hub-de-innovacion-sostenible-eduardo-noriega" },
     { name: "BioMulch Andino", text: t("Mulch biodegradable hecho con residuos agroindustriales, con análisis de datos de producción.", "Biodegradable mulch made from agro-industrial waste, with production data analysis."), note: t("Finalista, II Hackathon de Química Verde 2026", "Finalist, II Green Chemistry Hackathon 2026") },
     { name: "Pulsera inteligente", text: t("Wearable que monitorea la ansiedad de pacientes pediátricos durante la atención odontológica.", "Wearable that monitors anxiety in children during dental care."), note: t("Ganador, Semilleros UNHEVAL 2025", "Winner, UNHEVAL Research Groups 2025") },
-    { name: "Boya inteligente", text: t("Mide el agua de piscigranjas en tiempo real y activa el control automático.", "Measures fish-farm water in real time and triggers automatic control."), note: t("IoT y aprendizaje automático", "IoT and machine learning") },
     { name: "COTTYA", text: t("Cadena de custodia y autenticidad para la industria textil.", "Chain of custody and authenticity for the textile industry."), note: t("Next.js, blockchain, PostgreSQL", "Next.js, blockchain, PostgreSQL") },
     { name: "IntiEdu", text: t("Venta de entradas para eventos educativos, en web y móvil.", "Ticket sales for educational events, on web and mobile."), note: t("Next.js, NestJS, Flutter", "Next.js, NestJS, Flutter") },
 ];
@@ -299,8 +313,9 @@ export const roles: Role[] = [
         role: t("Voluntario en ciudadanía y procesos electorales", "Volunteer, citizenship and elections"),
         org: "Jurado Nacional de Elecciones",
         from: "2026-03",
-        period: t("Mar 2026 – hoy", "Mar 2026 – today"),
-        points: { es: ["Participo en el programa de voluntariado del JNE."], en: ["I take part in the JNE volunteering program."] },
+        to: "2026-12",
+        period: t("Mar 2026 – Dic 2026", "Mar 2026 – Dec 2026"),
+        points: { es: ["Participé en el programa de voluntariado del JNE."], en: ["I took part in the JNE volunteering program."] },
         volunteer: true,
     },
     {
@@ -372,6 +387,7 @@ export const awards: { year: string; items: { place: Text; name: Text; top?: boo
         year: "2026",
         items: [
             { place: t("Ganador", "Winner"), name: t("InnovaSuyu Cusco, ProInnóvate, con EYWA Agro", "InnovaSuyu Cusco, ProInnóvate, with EYWA Agro"), top: true },
+            { place: t("Fondo ganado", "Grant won"), name: t("Concurso de Proyecto de Tesis de Pregrado UNHEVAL", "UNHEVAL Undergraduate Thesis Project Contest"), top: true },
             { place: t("Top 500", "Top 500"), name: t("Premios Verdes, con CIB Pucallpa", "Premios Verdes, with CIB Pucallpa") },
             { place: t("Finalista", "Finalist"), name: t("II Hackathon de Química Verde, con BioMulch Andino", "II Green Chemistry Hackathon, with BioMulch Andino") },
         ],
@@ -384,8 +400,12 @@ export const awards: { year: string; items: { place: Text; name: Text; top?: boo
             { place: t("Fondo ganado", "Grant won"), name: t("Semilleros, Proyectos Especiales UNHEVAL, con KotoshTech", "UNHEVAL Special Research Projects, with KotoshTech"), top: true },
             { place: t("Fondo ganado", "Grant won"), name: t("Semilleros de Investigación UNHEVAL, con la pulsera inteligente", "UNHEVAL Research Groups, with the smart bracelet"), top: true },
             { place: t("2.° puesto", "2nd place"), name: t("Concurso de Invenciones UNHEVAL, con LazarIA", "UNHEVAL Inventions Contest, with LazarIA") },
+            { place: t("2.° puesto", "2nd place"), name: t("Innovación, Jornada de Investigación FIISMEC, UNHEVAL", "Innovation, FIISMEC Research Days, UNHEVAL") },
             { place: t("3.er puesto", "3rd place"), name: t("Lanza tu Startup Regional, con EYWA DataOps", "Lanza tu Startup Regional, with EYWA DataOps") },
             { place: t("Finalista", "Finalist"), name: t("Hult Prize, USIL", "Hult Prize, USIL") },
+            { place: t("Finalista", "Finalist"), name: t("Reto de Innovación, Instituto Nacional de Salud, con xRAI", "Innovation Challenge, National Institute of Health, with xRAI") },
+            { place: t("Finalista", "Finalist"), name: t("GreenTech Challenge, Universidad Continental y SENAJU", "GreenTech Challenge, Universidad Continental and SENAJU") },
+            { place: t("Ponente", "Speaker"), name: t("XVIII Congreso Científico Internacional del INS", "XVIII International Scientific Congress of the INS") },
             { place: t("Ponente", "Speaker"), name: t("III Congreso Nacional de Semilleros de Investigación, CONCYTEC", "III National Congress of Research Groups, CONCYTEC") },
             { place: t("Seleccionado", "Selected"), name: t("Jóvenes, Ciudadanía y Democracia", "Youth, Citizenship and Democracy program") },
         ],
@@ -393,19 +413,26 @@ export const awards: { year: string; items: { place: Text; name: Text; top?: boo
     {
         year: "2024",
         items: [
-            { place: t("Ganador", "Winner"), name: t("Incuval Ventures, con Lucy", "Incuval Ventures, with Lucy"), top: true },
+            { place: t("1.er puesto", "1st place"), name: t("Lanza tu Startup, Incuval Ventures, con Lucy", "Lanza tu Startup, Incuval Ventures, with Lucy"), top: true },
             { place: t("1.er puesto", "1st place"), name: t("Hackathon InspiraTEC, Nova Academy e IDAT", "InspiraTEC Hackathon, Nova Academy and IDAT"), top: true },
             { place: t("Ganador", "Winner"), name: t("Hackathon Edutech Solagri", "Edutech Solagri Hackathon"), top: true },
+            { place: t("2.° puesto", "2nd place"), name: t("VI Concurso de Invenciones UNHEVAL, con AquaVision", "VI UNHEVAL Inventions Contest, with AquaVision") },
         ],
     },
     {
         year: "2023",
         items: [
             { place: t("Ganador", "Winner"), name: t("Hackathon Nodo Norte, KOICA e INHA", "Nodo Norte Hackathon, KOICA and INHA"), top: true },
-            { place: t("Fondo ganado", "Grant won"), name: t("Semilleros de Investigación UNHEVAL", "UNHEVAL Research Groups"), top: true },
-            { place: t("Ganador", "Winner"), name: t("Concurso 2G, UNHEVAL", "2G Contest, UNHEVAL"), top: true },
+            { place: t("Fondo ganado", "Grant won"), name: t("Semilleros de Investigación UNHEVAL, con IA para cáncer de piel", "UNHEVAL Research Groups, with AI for skin cancer"), top: true },
+            { place: t("3.er puesto", "3rd place"), name: t("V Concurso de Invenciones UNHEVAL, con AquaVision", "V UNHEVAL Inventions Contest, with AquaVision") },
             { place: t("Delegación peruana", "Peruvian delegation"), name: t("VIII Encuentro de Jóvenes, Alianza del Pacífico", "VIII Youth Meeting, Pacific Alliance") },
             { place: t("Representante", "Representative"), name: t("Parlamento Joven, Huánuco", "Youth Parliament, Huánuco") },
+        ],
+    },
+    {
+        year: "2022",
+        items: [
+            { place: t("Ganador", "Winner"), name: t("Concurso de Innovación UNHEVAL 2G, con AquaVision", "UNHEVAL 2G Innovation Contest, with AquaVision"), top: true },
         ],
     },
 ];

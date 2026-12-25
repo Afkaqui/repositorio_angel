@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Schematic from "@/components/Schematic";
+import Scene from "@/components/Scene";
 import { featured, otherProjects, projectsHead as head } from "@/lib/content";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -9,7 +9,7 @@ export default function Projects() {
     const [active, setActive] = useState(0);
     const list = useRef<HTMLDivElement>(null);
 
-    // El esquema fijo cambia según el proyecto que cruza el centro de la pantalla
+    // La imagen fija cambia según el proyecto que cruza el centro de la pantalla
     useEffect(() => {
         const items = list.current?.querySelectorAll<HTMLElement>("[data-index]");
         if (!items) return;
@@ -31,7 +31,7 @@ export default function Projects() {
             <div className="stage">
                 <div className="stage-view">
                     <div className="stage-panel">
-                        {featured.map((p, i) => <Schematic key={p.id} kind={p.id} on={i === active} />)}
+                        {featured.map((p, i) => <Scene key={p.id} kind={p.id} on={i === active} alt="" />)}
                         <p className="stage-caption" key={active + lang}>{featured[active].caption[lang]}</p>
                     </div>
                 </div>
@@ -39,7 +39,7 @@ export default function Projects() {
                     {featured.map((p, i) => (
                         <article key={p.id} data-index={i} className={i === active ? "is-active" : undefined}>
                             <figure className="stage-inline">
-                                <Schematic kind={p.id} on={i === active} />
+                                <Scene kind={p.id} on={i === active} alt="" />
                                 <figcaption>{p.caption[lang]}</figcaption>
                             </figure>
                             <p className="field">{p.field[lang]}</p>

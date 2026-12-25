@@ -53,10 +53,10 @@ const timeline = [
         description: "Modernización de infraestructura web a Next.js. Proyectos de tecnología cívica y participación ciudadana.",
     },
     {
-        period: "2019 – 2024",
-        role: "Ingeniería de Sistemas",
+        period: "2020 – 2025",
+        role: "Bachiller en Ingeniería de Sistemas",
         org: "UNHEVAL · Huánuco",
-        description: "Egresado 2.° Puesto de 59 alumnos · Promedio 15.19. Intercambio en Universidad de Manizales (Colombia). Especialización en BI y Gestión de Proyectos — UNMSM, Lima.",
+        description: "Quinto Superior. Intercambios en la Universidad Nacional Mayor de San Marcos (Lima) y la Universidad de Manizales (Colombia).",
     },
 ];
 
@@ -230,7 +230,7 @@ export default function Alternativo() {
                                 }}
                             >
                                 Desarrollador de software y emprendedor tecnológico.
-                                Egresado con distinción de Ingeniería de Sistemas (2.° Puesto, UNHEVAL).
+                                Bachiller en Ingeniería de Sistemas por la UNHEVAL (Quinto Superior).
                                 Construyo productos digitales y lidero proyectos de impacto real.
                             </p>
                             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
@@ -328,7 +328,7 @@ export default function Alternativo() {
                                 }}
                             >
                                 {[
-                                    { value: "2.°", label: "Puesto · 59 alumnos", sub: "Orden de Mérito UNHEVAL" },
+                                    { value: "Top 20 %", label: "Quinto Superior", sub: "Ingeniería de Sistemas · UNHEVAL" },
                                     { value: "9+", label: "Premios y reconocimientos", sub: "Nacionales e internacionales" },
                                     { value: "6+", label: "Proyectos tecnológicos", sub: "En producción o desarrollo" },
                                 ].map((s) => (
