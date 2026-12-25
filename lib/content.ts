@@ -161,7 +161,7 @@ export const featured: Featured[] = [
             "Ganador UNHEVAL 2G 2022. 3.er puesto en 2023 y 2.° puesto en 2024 en el Concurso de Invenciones UNHEVAL",
             "Winner, UNHEVAL 2G 2022. 3rd place in 2023 and 2nd place in 2024, UNHEVAL Inventions Contest",
         ),
-        tech: "Python, IoT, ESP32",
+        tech: "Python, IoT, machine learning",
         caption: t("La boya mide el agua y avisa; el comedero responde solo", "The buoy reads the water and reports; the feeder responds on its own"),
     },
 ];
